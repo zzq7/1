@@ -16,6 +16,7 @@ A personal Shadowrocket configuration with categorized rule lists.
 - `rules/Proxy.list`: reserved for additional general proxy rules.
 - `rules/Direct.list`: supplementary mainland China direct rules.
 - `rules/Reject.list`: conservative advertising and tracking-domain blocklist.
+- `mihomo/fake-ip-filter.yaml`: optional Fake-IP exclusion list for FlClash/Mihomo clients.
 
 ## Install
 
@@ -68,3 +69,15 @@ The file defines the Mihomo proxy groups and routing-rule order. The rule-provid
 - Provider refresh interval is 6 hours.
 - Changes to upstream provider files can take effect on their next refresh; changes to this repository's main YAML take effect after 3x-ui refreshes/reloads the global routing profile.
 - Upstream project: [hcloudlab/Hrules](https://github.com/hcloudlab/Hrules).
+
+## FlClash / Mihomo Fake-IP exclusions
+
+The optional list is maintained separately at:
+
+`https://raw.githubusercontent.com/zzq7/1/master/mihomo/fake-ip-filter.yaml`
+
+Merge its `fake-ip-filter` entries into the **client-side** FlClash/Mihomo `dns.fake-ip-filter` section. This file is not part of the 3x-ui global-routing profile: that profile imports proxy groups and routing rules, not client DNS settings.
+
+The list includes the apex domains and subdomains of `luckyt.cn` and `zzq7749.top`, local/private network names, and selected Microsoft China / Windows update endpoints. Microsoft China endpoints are based on [Microsoft's official 21Vianet endpoint documentation](https://learn.microsoft.com/zh-cn/microsoft-365/enterprise/urls-and-ip-address-ranges-21vianet).
+
+Important: excluding a domain from Fake-IP only makes the DNS answer real; it does **not** force the connection to `DIRECT`. Actual routing is still controlled by the client's routing rules. Avoid adding broad global suffixes such as `+.microsoft.com` or `+.live.com` without a specific reason, because those also cover international services that may need proxy routing.
