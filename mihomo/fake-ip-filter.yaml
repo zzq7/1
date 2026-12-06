@@ -1,0 +1,76 @@
+# Mihomo / FlClash Fake-IP exclusions
+# Merge this list into the client's `dns.fake-ip-filter` section.
+# These entries receive real DNS answers instead of Fake-IP.
+# This changes DNS answer mode only; it does NOT force traffic to DIRECT.
+#
+# Reference: https://wiki.metacubex.one/en/config/dns/
+# Microsoft China service domains are based on Microsoft's 21Vianet endpoint list:
+# https://learn.microsoft.com/zh-cn/microsoft-365/enterprise/urls-and-ip-address-ranges-21vianet
+
+fake-ip-filter:
+  # Local / private network names
+  - "*.lan"
+  - "*.local"
+  - "*.localhost"
+  - "*.home.arpa"
+  - "*.internal"
+  - "localhost"
+
+  # User-owned domains: apex and all subdomains
+  - "luckyt.cn"
+  - "+.luckyt.cn"
+  - "zzq7749.top"
+  - "+.zzq7749.top"
+
+  # Microsoft 365 / cloud services operated in mainland China (21Vianet)
+  - "+.sharepoint.cn"
+  - "+.teams.microsoftonline.cn"
+  - "+.microsoftonline.cn"
+  - "+.partner.microsoftonline.cn"
+  - "+.partner.microsoftonline-p.cn"
+  - "+.partner.microsoftonline-m-i.net.cn"
+  - "+.partner.microsoftonline-m.net.cn"
+  - "+.partner.microsoftonline-p.net.cn"
+  - "+.partner.officewebapps.cn"
+  - "+.partner.office365.cn"
+  - "+.office365.cn"
+  - "+.onmschina.cn"
+  - "+.chinacloudapi.cn"
+  - "+.chinacloud-mobile.cn"
+  - "+.azure-mobile.cn"
+  - "+.windowsazure.cn"
+  - "+.auth.microsoft.cn"
+  - "+.msauth.cn"
+  - "+.msauthimages.cn"
+  - "+.msftauth.cn"
+  - "+.msftauthimages.cn"
+  - "+.aadrm.cn"
+  - "+.protection.partner.outlook.cn"
+  - "+.sovcloud.cn"
+  - "+.sovcloud-static.cn"
+  - "+.sovcloud-usercontent.cn"
+  - "+.officewebapps.cn"
+  - "login.partner.microsoftonline.cn"
+  - "microsoftgraph.chinacloudapi.cn"
+  - "loki.office365.cn"
+  - "collector.azure.cn"
+  - "portal.partner.microsoftonline.cdnsvc.com"
+  - "r4.partner.outlook.cn"
+
+  # Microsoft common endpoints documented for Microsoft 365 China
+  - "activation.sls.microsoft.com"
+  - "crl.microsoft.com"
+  - "odc.officeapps.live.com"
+  - "officecdn.microsoft.com"
+  - "officeclient.microsoft.com"
+  - "+.cdn.office.net"
+  - "shellprod.msocdn.com"
+  - "*.wns.windows.com"
+  - "login.microsoftonline.com"
+
+  # Windows Update / Windows system delivery endpoints
+  - "+.windowsupdate.com"
+  - "+.download.windowsupdate.com"
+  - "+.delivery.mp.microsoft.com"
+  - "+.update.microsoft.com"
+  - "+.windows.com"
