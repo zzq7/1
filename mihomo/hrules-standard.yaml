@@ -173,6 +173,9 @@ rule-providers:
     interval: 21600
 
 rules:
+# User-owned domains: direct routing; DNS Fake-IP exclusions are configured separately on each Mihomo client.
+- DOMAIN-SUFFIX,zzq7749.top,DIRECT
+- DOMAIN-SUFFIX,luckyt.cn,DIRECT
 - RULE-SET,hrules-private-direct,DIRECT,no-resolve
 - RULE-SET,hrules-cn-direct,DIRECT
 - RULE-SET,hrules-network-test,🤖 AI 服务 [场景]
