@@ -81,3 +81,13 @@ Merge its `fake-ip-filter` entries into the **client-side** FlClash/Mihomo `dns.
 The list includes the apex domains and subdomains of `luckyt.cn` and `zzq7749.top`, local/private network names, and selected Microsoft China / Windows update endpoints. Microsoft China endpoints are based on [Microsoft's official 21Vianet endpoint documentation](https://learn.microsoft.com/zh-cn/microsoft-365/enterprise/urls-and-ip-address-ranges-21vianet).
 
 Important: excluding a domain from Fake-IP only makes the DNS answer real; it does **not** force the connection to `DIRECT`. Actual routing is still controlled by the client's routing rules. Avoid adding broad global suffixes such as `+.microsoft.com` or `+.live.com` without a specific reason, because those also cover international services that may need proxy routing.
+
+
+## User-owned domains: real DNS and direct routing
+
+The domains `zzq7749.top` and `luckyt.cn` (including all subdomains) are treated as private/user-owned destinations:
+
+- **Shadowrocket:** the main config uses `always-real-ip` for these domains and adds `DOMAIN-SUFFIX,...,DIRECT` rules.
+- **Mihomo / Clash Verge Rev / FlClash:** merge `mihomo/fake-ip-filter.yaml` into the client-side `dns.fake-ip-filter` section, and use the shared `mihomo/hrules-standard.yaml` routing profile, which places both domain-suffix DIRECT rules before other routing rules.
+- The DNS exclusion makes the DNS engine return the actual upstream DNS answer instead of a Fake-IP. The DIRECT rule controls the connection path separately; it is important for services mapped to private/Tailscale addresses.
+- These are client-side behaviors: importing the shared Mihomo routing profile does not automatically change Shadowrocket DNS settings, and Mihomo DNS settings must be present in each Mihomo client's active DNS configuration.
