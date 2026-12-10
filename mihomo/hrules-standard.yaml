@@ -13,10 +13,10 @@ proxy-groups:
   include-all: true
   exclude-filter: ^DIRECT$|剩余|到期|有效期|官网|官方|traffic|remaining|expire|expiry|quota|bandwidth|website|homepage
   url: https://www.gstatic.com/generate_204
-  interval: 60
+  interval: 300
   timeout: 5000
-  lazy: false
-  tolerance: 0
+  lazy: true
+  tolerance: 50
 - name: 🌐 海外应用 [场景]
   type: select
   proxies:
@@ -58,121 +58,123 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/private_direct.yaml
     path: ./providers/private_direct.yaml
-    interval: 21600
+    interval: 86400
   hrules-network-test:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/network_test.yaml
     path: ./providers/network_test.yaml
-    interval: 21600
+    interval: 86400
   hrules-sensitive-ai:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/sensitive_ai.yaml
     path: ./providers/sensitive_ai.yaml
-    interval: 21600
+    interval: 86400
   hrules-general-ai:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/general_ai.yaml
     path: ./providers/general_ai.yaml
-    interval: 21600
+    interval: 86400
   hrules-crypto-account:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/crypto_account.yaml
     path: ./providers/crypto_account.yaml
-    interval: 21600
+    interval: 86400
   hrules-us-banking-account:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/us_banking_account.yaml
     path: ./providers/us_banking_account.yaml
-    interval: 21600
+    interval: 86400
   hrules-brokerage-account:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/brokerage_account.yaml
     path: ./providers/brokerage_account.yaml
-    interval: 21600
+    interval: 86400
   hrules-financial-account:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/financial_account.yaml
     path: ./providers/financial_account.yaml
-    interval: 21600
+    interval: 86400
   hrules-streaming-media:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/streaming_media.yaml
     path: ./providers/streaming_media.yaml
-    interval: 21600
+    interval: 86400
   hrules-youtube-media:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/youtube_media.yaml
     path: ./providers/youtube_media.yaml
-    interval: 21600
+    interval: 86400
   hrules-telegram:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/telegram.yaml
     path: ./providers/telegram.yaml
-    interval: 21600
+    interval: 86400
   hrules-mainstream-proxy:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/mainstream_proxy.yaml
     path: ./providers/mainstream_proxy.yaml
-    interval: 21600
+    interval: 86400
   hrules-apple-global:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/apple_global.yaml
     path: ./providers/apple_global.yaml
-    interval: 21600
+    interval: 86400
   hrules-apple-intelligence-route:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/apple_intelligence_route.yaml
     path: ./providers/apple_intelligence_route.yaml
-    interval: 21600
+    interval: 86400
   hrules-apple-private-relay-route:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/apple_private_relay_route.yaml
     path: ./providers/apple_private_relay_route.yaml
-    interval: 21600
+    interval: 86400
   hrules-cn-direct:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/cn_direct.yaml
     path: ./providers/cn_direct.yaml
-    interval: 21600
+    interval: 86400
   hrules-cn-ip:
     type: http
     behavior: ipcidr
     format: mrs
     url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
     path: ./providers/hrules-cn-ip.mrs
-    interval: 21600
+    interval: 86400
 
 rules:
+# Bing: route the whole bing.com namespace through the overseas application group to avoid CN/global endpoint switching.
+- DOMAIN-SUFFIX,bing.com,🌐 海外应用 [场景]
 # User-owned domains: direct routing; DNS Fake-IP exclusions are configured separately on each Mihomo client.
 - DOMAIN-SUFFIX,zzq7749.top,DIRECT
 - DOMAIN-SUFFIX,luckyt.cn,DIRECT
@@ -192,5 +194,5 @@ rules:
 - RULE-SET,hrules-apple-private-relay-route,🌐 海外应用 [场景]
 - RULE-SET,hrules-apple-global,🌐 海外应用 [场景]
 - RULE-SET,hrules-mainstream-proxy,🌐 海外应用 [场景]
-- RULE-SET,hrules-cn-ip,DIRECT,no-resolve
+- RULE-SET,hrules-cn-ip,DIRECT
 - MATCH,🚀 漏网之鱼 [自选]
