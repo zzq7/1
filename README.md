@@ -56,18 +56,18 @@ Keep node subscriptions separately in Shadowrocket's node list. This configurati
 
 The base configuration and upstream rule sets retain their respective authors' licenses and attribution. Custom supplementary lists are maintained in this repository.
 
-## 3x-ui Mihomo global routing
+## Mihomo global routing
 
 Use this URL in **3x-ui → Global routing rules HTTPS URL**:
 
 `https://raw.githubusercontent.com/zzq7/1/master/mihomo/hrules-standard.yaml`
 
-The file defines the Mihomo proxy groups and routing-rule order. The rule-provider files are intentionally fetched from their upstream Hrules URLs, while the China IP provider is fetched from MetaCubeX. This keeps the main profile under this repository without duplicating upstream rule data.
+The file defines Mihomo proxy groups and routing-rule order. Rule-provider data is fetched from the upstream projects and refreshed by the configured interval.
 
-- 3x-ui continues to generate and retain its VPN node entries.
-- This remote profile contributes proxy groups, rule providers and rules, as supported by the 3x-ui global-routing feature.
+- The subscription generator continues to manage node entries.
+- This remote profile contributes proxy groups, rule providers and routing rules, as supported by the panel's global-routing feature.
 - Provider refresh interval is 6 hours.
-- Changes to upstream provider files can take effect on their next refresh; changes to this repository's main YAML take effect after 3x-ui refreshes/reloads the global routing profile.
+- Changes to this repository's main YAML take effect after the panel refreshes or reloads the global-routing profile.
 - Upstream project: [hcloudlab/Hrules](https://github.com/hcloudlab/Hrules).
 
 ## FlClash / Mihomo Fake-IP exclusions
@@ -76,19 +76,8 @@ The optional list is maintained separately at:
 
 `https://raw.githubusercontent.com/zzq7/1/master/mihomo/fake-ip-filter.yaml`
 
-Merge its `fake-ip-filter` entries into the **client-side** FlClash/Mihomo `dns.fake-ip-filter` section. This file is not part of the 3x-ui global-routing profile: that profile imports proxy groups and routing rules, not client DNS settings.
+Merge its `fake-ip-filter` entries into the **client-side** FlClash/Mihomo `dns.fake-ip-filter` section. This file is separate from the global-routing profile: the latter provides proxy groups and routing rules, not client DNS settings.
 
-The list includes the apex domains and subdomains of `luckyt.cn` and `zzq7749.top`, local/private network names, and selected Microsoft China / Windows update endpoints. Microsoft China endpoints are based on [Microsoft's official 21Vianet endpoint documentation](https://learn.microsoft.com/zh-cn/microsoft-365/enterprise/urls-and-ip-address-ranges-21vianet).
+The list contains local/private network names, selected custom-domain exclusions and selected Microsoft China / Windows update endpoints. Microsoft China endpoints are based on [Microsoft's official 21Vianet endpoint documentation](https://learn.microsoft.com/zh-cn/microsoft-365/enterprise/urls-and-ip-address-ranges-21vianet).
 
-Important: excluding a domain from Fake-IP only makes the DNS answer real; it does **not** force the connection to `DIRECT`. Actual routing is still controlled by the client's routing rules. Avoid adding broad global suffixes such as `+.microsoft.com` or `+.live.com` without a specific reason, because those also cover international services that may need proxy routing.
-
-
-## User-owned domains: real DNS with two proxy exceptions
-
-The domains `zzq7749.top` and `luckyt.cn` (including their subdomains) are excluded from Fake-IP so clients receive real DNS answers. Routing is handled separately:
-
-- `web1.zzq7749.top` and `web2.zzq7749.top` are explicit proxy exceptions, placed before the broad `zzq7749.top` DIRECT suffix rule. They use the overseas proxy path.
-- Other subdomains of `zzq7749.top`, plus `luckyt.cn` and its subdomains, remain DIRECT by default.
-- **Shadowrocket:** `always-real-ip` remains enabled for both owned domains; exact `DOMAIN` proxy rules precede the broader `DOMAIN-SUFFIX` DIRECT rules.
-- **Mihomo / Clash Verge Rev / FlClash:** merge `mihomo/fake-ip-filter.yaml` into each client's `dns.fake-ip-filter` section and use `mihomo/hrules-standard.yaml`; exact proxy exceptions precede the suffix DIRECT rule.
-- Fake-IP exclusion only controls DNS answers; it does not itself choose DIRECT or proxy. Routing rules determine the connection path.
+Excluding a domain from Fake-IP only makes the DNS answer real; it does **not** force the connection to `DIRECT`. Actual routing is controlled by the client's routing rules. Avoid broad global suffixes such as `+.microsoft.com` or `+.live.com` without a specific reason, because those also cover international services that may need proxy routing.
