@@ -175,7 +175,7 @@ rule-providers:
 rules:
 # Bing: route the whole bing.com namespace through the overseas application group to avoid CN/global endpoint switching.
 - DOMAIN-SUFFIX,bing.com,🌐 海外应用 [场景]
-# The two overseas VPS hosts must use the proxy; keep the remaining user-owned domains direct.
+# Custom host exceptions precede broader domain routing rules.
 - DOMAIN,web1.zzq7749.top,🌐 海外应用 [场景]
 - DOMAIN,web2.zzq7749.top,🌐 海外应用 [场景]
 - DOMAIN-SUFFIX,zzq7749.top,DIRECT
