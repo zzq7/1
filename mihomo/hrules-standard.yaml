@@ -175,7 +175,9 @@ rule-providers:
 rules:
 # Bing: route the whole bing.com namespace through the overseas application group to avoid CN/global endpoint switching.
 - DOMAIN-SUFFIX,bing.com,🌐 海外应用 [场景]
-# User-owned domains: direct routing; DNS Fake-IP exclusions are configured separately on each Mihomo client.
+# The two overseas VPS hosts must use the proxy; keep the remaining user-owned domains direct.
+- DOMAIN,web1.zzq7749.top,🌐 海外应用 [场景]
+- DOMAIN,web2.zzq7749.top,🌐 海外应用 [场景]
 - DOMAIN-SUFFIX,zzq7749.top,DIRECT
 - DOMAIN-SUFFIX,luckyt.cn,DIRECT
 - RULE-SET,hrules-private-direct,DIRECT,no-resolve
