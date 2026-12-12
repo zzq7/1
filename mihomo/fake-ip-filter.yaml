@@ -16,7 +16,7 @@ fake-ip-filter:
   - "*.internal"
   - "localhost"
 
-  # User-owned domains: apex and all subdomains
+  # Custom domains: apex and all subdomains
   - "luckyt.cn"
   - "+.luckyt.cn"
   - "zzq7749.top"
