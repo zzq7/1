@@ -83,11 +83,12 @@ The list includes the apex domains and subdomains of `luckyt.cn` and `zzq7749.to
 Important: excluding a domain from Fake-IP only makes the DNS answer real; it does **not** force the connection to `DIRECT`. Actual routing is still controlled by the client's routing rules. Avoid adding broad global suffixes such as `+.microsoft.com` or `+.live.com` without a specific reason, because those also cover international services that may need proxy routing.
 
 
-## User-owned domains: real DNS and direct routing
+## User-owned domains: real DNS with two proxy exceptions
 
-The domains `zzq7749.top` and `luckyt.cn` (including all subdomains) are treated as private/user-owned destinations:
+The domains `zzq7749.top` and `luckyt.cn` (including their subdomains) are excluded from Fake-IP so clients receive real DNS answers. Routing is handled separately:
 
-- **Shadowrocket:** the main config uses `always-real-ip` for these domains and adds `DOMAIN-SUFFIX,...,DIRECT` rules.
-- **Mihomo / Clash Verge Rev / FlClash:** merge `mihomo/fake-ip-filter.yaml` into the client-side `dns.fake-ip-filter` section, and use the shared `mihomo/hrules-standard.yaml` routing profile, which places both domain-suffix DIRECT rules before other routing rules.
-- The DNS exclusion makes the DNS engine return the actual upstream DNS answer instead of a Fake-IP. The DIRECT rule controls the connection path separately; it is important for services mapped to private/Tailscale addresses.
-- These are client-side behaviors: importing the shared Mihomo routing profile does not automatically change Shadowrocket DNS settings, and Mihomo DNS settings must be present in each Mihomo client's active DNS configuration.
+- `web1.zzq7749.top` and `web2.zzq7749.top` are explicit proxy exceptions, placed before the broad `zzq7749.top` DIRECT suffix rule. They use the overseas proxy path.
+- Other subdomains of `zzq7749.top`, plus `luckyt.cn` and its subdomains, remain DIRECT by default.
+- **Shadowrocket:** `always-real-ip` remains enabled for both owned domains; exact `DOMAIN` proxy rules precede the broader `DOMAIN-SUFFIX` DIRECT rules.
+- **Mihomo / Clash Verge Rev / FlClash:** merge `mihomo/fake-ip-filter.yaml` into each client's `dns.fake-ip-filter` section and use `mihomo/hrules-standard.yaml`; exact proxy exceptions precede the suffix DIRECT rule.
+- Fake-IP exclusion only controls DNS answers; it does not itself choose DIRECT or proxy. Routing rules determine the connection path.
